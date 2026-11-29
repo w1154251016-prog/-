@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人網頁建置手札 | 義大利文藝復興風格</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --parchment-bg: #F5EFE6;
+            --canvas-card: #FAF6F0;
+            --ink-primary: #2C221E;
+            --ink-secondary: #5C4D44;
+            --terracotta: #8C3B2B;
+            --terracotta-dark: #6B2A1E;
+            --antique-gold: #B8860B;
+            --olive-green: #4A5D23;
+            --border-gold: #D4C3A3;
+            --code-bg: #231C18;
+            --code-text: #F2E8D5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--parchment-bg);
+            color: var(--ink-primary);
+            line-height: 1.8;
+            background-image: radial-gradient(#DFD3C3 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+
+        .renaissance-nav {
+            background-color: var(--terracotta);
+            color: var(--parchment-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--antique-gold);
+            box-shadow: 0 4px 12px rgba(44, 34, 30, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel', 'Noto Serif TC', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-brand i {
+            color: #E6C27A;
+        }
+
+        .back-btn {
+            background-color: var(--parchment-bg);
+            color: var(--terracotta);
+            text-decoration: none;
+            padding: 0.45rem 1.1rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 1px solid var(--antique-gold);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .back-btn:hover {
+            background-color: #E6C27A;
+            color: var(--ink-primary);
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        .manuscript-header {
+            text-align: center;
+            background-color: var(--canvas-card);
+            border: 2px solid var(--antique-gold);
+            outline: 4px double var(--border-gold);
+            outline-offset: -10px;
+            padding: 2.8rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 10px 30px rgba(44, 34, 30, 0.08);
+        }
+
+        .latin-motto {
+            font-family: 'Cinzel', serif;
+            color: var(--antique-gold);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .manuscript-header h1 {
+            font-size: 2.05rem;
+            color: var(--terracotta);
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .manuscript-header p {
+            color: var(--ink-secondary);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .chapter-card {
+            background-color: var(--canvas-card);
+            border: 1px solid var(--border-gold);
+            border-left: 6px solid var(--terracotta);
+            border-radius: 4px;
+            padding: 2.1rem;
+            margin-bottom: 2.3rem;
+            box-shadow: 0 6px 18px rgba(44, 34, 30, 0.06);
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border-gold);
+        }
+
+        .roman-numeral {
+            font-family: 'Cinzel', serif;
+            background-color: var(--terracotta);
+            color: #FAF6F0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: 2px solid var(--antique-gold);
+            flex-shrink: 0;
+        }
+
+        .chapter-title h2 {
+            font-size: 1.4rem;
+            color: var(--ink-primary);
+        }
+
+        .chapter-title span {
+            font-size: 0.82rem;
+            color: var(--antique-gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-list li {
+            margin-bottom: 0.95rem;
+            padding-left: 1.6rem;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: "❖";
+            color: var(--antique-gold);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .step-list strong {
+            color: var(--terracotta);
+        }
+
+        .prompt-box {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            border: 1px solid var(--antique-gold);
+            border-radius: 6px;
+            margin-top: 1.15rem;
+            overflow: hidden;
+        }
+
+        .prompt-toolbar {
+            background-color: #322823;
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #4A3B33;
+            font-size: 0.85rem;
+            color: #E6C27A;
+        }
+
+        .copy-btn {
+            background-color: var(--antique-gold);
+            color: #1E1714;
+            border: none;
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .copy-btn:hover {
+            background-color: #E6C27A;
+        }
+
+        .prompt-content {
+            padding: 1.2rem;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #EAE0D0;
+            color: var(--terracotta-dark);
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            border: 1px solid #D4C3A3;
+        }
+
+        .renaissance-note {
+            background-color: #EFE6D5;
+            border-left: 4px solid var(--olive-green);
+            padding: 1rem 1.2rem;
+            margin-top: 1.15rem;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+        }
+
+        .renaissance-note i {
+            color: var(--olive-green);
+            margin-right: 0.4rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-gold);
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .manuscript-header h1 {
+                font-size: 1.65rem;
+            }
+            .chapter-card {
+                padding: 1.45rem;
+            }
+            .nav-brand span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="renaissance-nav">
+        <div class="nav-brand">
+            <i class="fas fa-compass-drafting"></i>
+            <span>ARS WEB · 建站手札</span>
+        </div>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回個人主頁
+        </a>
+    </nav>
+
+    <div class="container">
+        <header class="manuscript-header">
+            <div class="latin-motto">Manuale di Creazione Web · Rinascimento</div>
+            <h1>個人網頁建置與部署全紀錄</h1>
+            <p>
+                本手札完整記錄從個人資料建立、單一 HTML 提示詞設計，到 GitHub Pages 免費部署上線的每一個步驟，作為日後類似網頁工作的標準參考。
+            </p>
+        </header>
+
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">I</div>
+                <div class="chapter-title">
+                    <span>PHASE I · CONTENT & SEARCH</span>
+                    <h2>網頁內容建立與資料搜尋方式</h2>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li><strong>建立個人資料主檔：</strong>依「基本介紹、工作經歷、求學背景、證照與競賽、企劃與目標、興趣與裝備」六大類整理完整事實，確保中英文稱呼、時間與職責描述一致。</li>
+                <li><strong>資料檢索與查核方式：</strong>優先從既有的履歷草稿、證書/成績紀錄、專案企劃與對話紀錄中萃取事實；遇到需確認的平台操作或命名規則時，以關鍵字檢索官方說明或實作驗證。</li>
+                <li><strong>多檔案連結規劃：</strong>主頁命名為 <code>index.html</code>，教學頁命名為 <code>guide.html</code>，兩者放在同一層資料夾，並以相對路徑（如 <code>href="guide.html"</code>）互相連結。</li>
+            </ul>
+            <div class="renaissance-note">
+                <i class="fas fa-feather-pointed"></i>
+                <strong>維護原則：</strong>每次新增經歷、證照或專案後，先更新資料清單再重新生成或編輯 HTML，可避免遺漏或前後不一致。
+            </div>
+        </section>
+
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">II</div>
+                <div class="chapter-title">
+                    <span>PHASE II · SINGLE-FILE PROMPT</span>
+                    <h2>單一 HTML 生成提示詞範本</h2>
+                </div>
+            </div>
+            <p>
+                將 <code>&lt;style&gt;</code> 與 <code>&lt;script&gt;</code> 寫入同一個 HTML 檔，方便直接上傳 GitHub Pages 運行。以下為可重複使用的提示詞範本：
+            </p>
+            <div class="prompt-box">
+                <div class="prompt-toolbar">
+                    <span><i class="fas fa-scroll"></i> 單一 HTML 生成提示詞</span>
+                    <button class="copy-btn" onclick="copyPrompt()">
+                        <i class="fas fa-copy"></i> 複製提示詞
+                    </button>
+                </div>
+                <div class="prompt-content" id="promptText">請幫我製作一個響應式（RWD）的單頁個人自我介紹網頁，並產出完整的單一 HTML 程式碼（HTML、CSS 與 JavaScript 皆寫在同一個檔案內），方便直接上傳到 GitHub Pages 使用。
+
+請納入以下內容與功能：
+1. 頂部導覽列：包含個人品牌名稱、各區塊錨點連結、深色/淺色模式切換按鈕，以及一個前往「建站手札（guide.html）」的按鈕。
+2. 完整個人資訊：整合我的學經歷、物流與零售工作實務、證照與語言/競賽成績、企劃構想與近期目標、以及興趣與裝備。
+3. 視覺與排版：採用現代卡片式網格排版，手機與桌機皆可清楚閱讀。
+
+另外，請幫我製作一份「義大利文藝復興風格」的建站教學網頁（guide.html），使用羊皮紙米白、赤陶紅與古銅金色系，完整記錄：
+- 網頁內容建立與搜尋方式
+- 單一 HTML 生成提示詞
+- 上傳至 GitHub Pages 的詳細步驟
+並附上返回個人主頁的按鈕。</div>
+            </div>
+        </section>
+
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">III</div>
+                <div class="chapter-title">
+                    <span>PHASE III · GITHUB DEPLOYMENT</span>
+                    <h2>上傳至 GitHub Pages 的詳細步驟</h2>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li><strong>步驟 1 · 整理本機檔案：</strong>建立專案資料夾，放入 <code>index.html</code>、<code>guide.html</code>（以及若有使用的圖片檔，如 <code>profile.jpg</code>）。</li>
+                <li><strong>步驟 2 · 確認 Repository 與主檔名：</strong>前往 GitHub 儲存庫，確保首頁檔案名稱為小寫 <code>index.html</code>，避免檔名大小寫或重複 <code>index.html</code> 造成混淆；若要替換舊檔，可直接編輯或上傳同名檔案覆蓋。</li>
+                <li><strong>步驟 3 · 上傳檔案並 Commit：</strong>在儲存庫點擊 <strong>Add file</strong> &gt; <strong>Upload files</strong>，選取 <code>index.html</code> 與 <code>guide.html</code>，填寫 commit 訊息後點擊 <strong>Commit changes</strong>。</li>
+                <li><strong>步驟 4 · 啟用 GitHub Pages：</strong>進入儲存庫的 <strong>Settings</strong> &gt; <strong>Pages</strong>，確認 Source 為 <strong>Deploy from a branch</strong>，Branch 選擇 <code>main</code> 與 <code>/(root)</code> 並儲存。</li>
+                <li><strong>步驟 5 · 驗證上線結果：</strong>等待約 1～2 分鐘讓部署完成，開啟 Pages 網址測試首頁顯示、深淺色切換、以及點選「建站手札」能否順利開啟 <code>guide.html</code>。</li>
+            </ul>
+            <div class="renaissance-note">
+                <i class="fas fa-lightbulb"></i>
+                <strong>除錯小提醒：</strong>若更新後網頁未立即變動，可先檢查 Actions/Deployments 狀態是否完成，並在瀏覽器按 <code>Ctrl + Shift + R</code>（Mac 為 <code>Cmd + Shift + R</code>）強制重新整理。
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>ARS LONGA, VITA BREVIS</p>
+        <p style="margin-top: 0.25rem; font-size: 0.82rem;">&copy; 2026 郭翺倍 (Hkaw Yu Aung Bay) · 個人網頁建置操作手札</p>
+    </footer>
+
+    <script>
+        function copyPrompt() {
+            const promptText = document.getElementById('promptText').innerText;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> 已複製';
+                btn.style.backgroundColor = '#4A5D23';
+                btn.style.color = '#FAF6F0';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
