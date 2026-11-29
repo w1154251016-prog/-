@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭翺倍 (Hkaw Yu Aung Bay) | 個人履歷與作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --tag-bg: #eff6ff;
+            --tag-text: #1e40af;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #60a5fa;
+            --border-color: #334155;
+            --tag-bg: #1e3a8a;
+            --tag-text: #bfdbfe;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 建站手札按鈕（文藝復興風格點綴） */
+        .guide-btn {
+            background: linear-gradient(135deg, #8C3B2B, #6B2A1E);
+            color: #FAF6F0 !important;
+            padding: 0.42rem 0.95rem !important;
+            border-radius: 8px;
+            border: 1px solid #B8860B;
+            font-weight: 600 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(140, 59, 43, 0.25);
+        }
+
+        .guide-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(140, 59, 43, 0.35);
+        }
+
+        #theme-toggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.42rem 0.68rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        #theme-toggle:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            text-align: center;
+            padding: 3.5rem 1rem 2.5rem;
+        }
+
+        .avatar-box {
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-color), #6366f1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.4rem;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+            overflow: hidden;
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero .sub-name {
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero .tagline {
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.03rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .badge {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        section {
+            margin-bottom: 3.2rem;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.45rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card-date {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            background-color: var(--bg-color);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .card p, .card ul {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .card ul {
+            padding-left: 1.15rem;
+            margin-top: 0.45rem;
+        }
+
+        .card ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 0.95rem 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .cert-name {
+            font-weight: 600;
+            font-size: 0.96rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cert-detail {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .interest-card {
+            text-align: center;
+        }
+
+        .interest-icon {
+            font-size: 1.85rem;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.2rem 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.3rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.35rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 720px) {
+            .nav-links a:not(.guide-btn) {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">HKAW YU AUNG BAY</a>
+        <div class="nav-links">
+            <a href="#about">關於我</a>
+            <a href="#experience">工作經歷</a>
+            <a href="#education">求學背景</a>
+            <a href="#certifications">證照與榮譽</a>
+            <a href="#projects">專案與規劃</a>
+            <a href="#interests">興趣與裝備</a>
+            <a href="guide.html" class="guide-btn" title="查看文藝復興風格建站操作手札">
+                <i class="fas fa-scroll"></i> 建站手札
+            </a>
+            <button id="theme-toggle" aria-label="切換深淺色模式">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero" id="about">
+            <div class="avatar-box">
+                <!-- 若有照片請將下方註解移除並放入 profile.jpg -->
+                <!-- <img src="profile.jpg" alt="郭翺倍"> -->
+                郭
+            </div>
+            <h1>郭翺倍</h1>
+            <div class="sub-name">Hkaw Yu Aung Bay · ခေါ်ယူးအောင်ဗေး</div>
+            <p class="tagline">
+                龍華科技大學工業管理系（3+4 建教合作）在學學生，同時擁有馬士基物流自動化倉儲現場出貨與連鎖超市門市實務經驗。具備華語、英語與緬甸語三語溝通能力，擅長流程協調、數據盤點與跨任務執行，並持續探索工業工程、數位創作與自我成長。
+            </p>
+            <div class="badge-group">
+                <span class="badge"><i class="fas fa-map-marker-alt"></i> 台灣 · 桃園龜山 / 新莊</span>
+                <span class="badge"><i class="fas fa-industry"></i> 工業管理系 (3+4)</span>
+                <span class="badge"><i class="fas fa-boxes-packing"></i> 物流現場出貨與分揀協調</span>
+                <span class="badge"><i class="fas fa-language"></i> 華語 / 英語 / 緬甸語</span>
+                <span class="badge"><i class="fas fa-motorcycle"></i> 機車駕照 · SYM DRGBT</span>
+            </div>
+        </header>
+
+        <section id="experience">
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> 工作經歷</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">馬士基物流 Maersk（Nike 倉）</div>
+                            <div class="card-subtitle">現場出貨作業與自動化分揀協調</div>
+                        </div>
+                        <span class="card-date">2023.06 - 至今</span>
+                    </div>
+                    <ul>
+                        <li>自實習與兼職起步累積物流經驗，負責 Nike 倉現場出貨（現場出貨）與作業節奏掌握。</li>
+                        <li>協助自動化分揀線（Sorter）協調與約 18 人團隊作業搭配，支援單日逾萬件出貨量能。</li>
+                        <li>執行循環盤點（Cycle Counts）、作業異常（異常）排除與每日進度回報。</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">全聯福利中心 PX Mart</div>
+                            <div class="card-subtitle">門市兼職人員（工讀生 · 新莊民安西店）</div>
+                        </div>
+                        <span class="card-date">兼職實務</span>
+                    </div>
+                    <ul>
+                        <li>負責收銀結帳（POS）、商品上架補貨與賣場庫存整理。</li>
+                        <li>提供顧客現場諮詢與服務，維持高峰時段結帳與補貨流暢度。</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">中山工商校內工讀</div>
+                            <div class="card-subtitle">校園環境與牧場照護工讀</div>
+                        </div>
+                        <span class="card-date">至 2026.06 畢業前</span>
+                    </div>
+                    <ul>
+                        <li>參與校園環境清潔維護與校內羊隻餵養照護等日常工讀工作。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> 求學背景</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">龍華科技大學</div>
+                            <div class="card-subtitle">工業管理系 · 3+4 建教合作</div>
+                        </div>
+                        <span class="card-date">2026 中期 - 至今</span>
+                    </div>
+                    <p>修習微積分、QM for Windows V5 作業管理分析與 MonsoonSIM 商業模擬，結合產學建教實務深化系統與流程管理能力。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">私立中山工商</div>
+                            <div class="card-subtitle">商業經營科（商三3）· 畢業</div>
+                        </div>
+                        <span class="card-date">畢業於 2026.06</span>
+                    </div>
+                    <p>建立商業管理、門市與軟體應用基礎，並於全國閱讀心得寫作比賽榮獲佳績。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2 class="section-title"><i class="fas fa-award"></i> 專業證照、語言與競賽</h2>
+            <div class="grid-3">
+                <div class="cert-item">
+                    <div class="cert-name">門市服務丙級技術士</div>
+                    <div class="cert-detail">2026 年中取得 · 技術士證照</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">電腦軟體應用丙級技術士</div>
+                    <div class="cert-detail">2026 年中取得 · 技術士證照</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">華語文能力測驗 TOCFL</div>
+                    <div class="cert-detail">Band B1 進階級認證</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">PVQC 商業與管理專業英文</div>
+                    <div class="cert-detail">Specialist-Tier Four 專業級（2025.07.25）</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">TOEIC Bridge 多益普及測驗</div>
+                    <div class="cert-detail">2026.01.11 應試 · 成績 79 分</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-name">全國高級中等學校閱讀心得寫作比賽</div>
+                    <div class="cert-detail">第 1150310 梯次優等獎（《Twelve Ways to Develop a Positive Attitude》）</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 企劃構想與近期目標</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">電商與平台企劃構想</div>
+                            <div class="card-subtitle">商業模式與服務設計草擬</div>
+                        </div>
+                        <span class="card-date">企劃作品</span>
+                    </div>
+                    <ul>
+                        <li><strong>PET Lovers Online Shop：</strong>智慧寵物照護電商概念規劃。</li>
+                        <li><strong>票大王：</strong>票務平台概念設計。</li>
+                        <li><strong>SmartBrew 智泡：</strong>搭配 SmartBrew GO 沖煮器與 LINE OA 的學術電商商店構想。</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">技能拓展與個人網頁建置</div>
+                            <div class="card-subtitle">GitHub Pages 個人主頁與職能進修</div>
+                        </div>
+                        <span class="card-date">持續進行</span>
+                    </div>
+                    <ul>
+                        <li>建置單頁式個人履歷與作品集網頁，部署於 GitHub Pages。</li>
+                        <li>規劃堆高機操作技術士訓練與考照準備，強化倉儲物流專業資格。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests">
+            <h2 class="section-title"><i class="fas fa-guitar"></i> 興趣、創作與日常裝備</h2>
+            <div class="grid-3">
+                <div class="card interest-card">
+                    <div class="interest-icon"><i class="fas fa-camera"></i></div>
+                    <div class="card-title" style="margin-bottom: 0.45rem;">攝影與短影音剪輯</div>
+                    <p>使用 Sony ZV-E10、Sony α6300（55-210mm）、Canon 70D（18-55mm）與 Insta360 拍攝生活與旅程，以剪映（CapCut）剪輯作品（含競賽旅遊 Vlog《赴一場義大之約》）。</p>
+                </div>
+
+                <div class="card interest-card">
+                    <div class="interest-icon"><i class="fas fa-music"></i></div>
+                    <div class="card-title" style="margin-bottom: 0.45rem;">木吉他與音樂歌唱</div>
+                    <p>練習木吉他和弦、刷扣與指彈（使用 Elixir 10-47 / 11-52 弦與移調夾），也喜歡演唱華語與台語流行抒情歌，並關注仙俠 3D 動漫與小說。</p>
+                </div>
+
+                <div class="card interest-card">
+                    <div class="interest-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <div class="card-title" style="margin-bottom: 0.45rem;">行動裝置、健身與騎行</div>
+                    <p>使用 Samsung Galaxy S25 Ultra、Xiaomi Watch S3 與無線耳機；日常通勤騎乘 2024 SYM DRGBT 158cc，閒暇也玩《決鬥吧！Mobile Legends》打野位與重訓健身。</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/w1154251016-prog" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="guide.html" title="建站操作手札"><i class="fas fa-scroll"></i></a>
+        </div>
+        <p>&copy; 2026 郭翺倍 (Hkaw Yu Aung Bay). Hosted on GitHub Pages.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
