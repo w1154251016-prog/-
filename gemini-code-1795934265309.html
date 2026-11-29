@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人網頁建置手札 | 義大利文藝復興典藏版</title>
+    <!-- 引入古典襯線字體與圖示庫 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --parchment-bg: #F5EFE6;       /* 托斯卡納羊皮紙底色 */
+            --canvas-card: #FAF6F0;        /* 畫布象牙白 */
+            --ink-primary: #2C221E;        /* 古典深棕墨色 */
+            --ink-secondary: #5C4D44;      /* 暖褐副標題色 */
+            --terracotta: #8C3B2B;         /* 威尼斯赤陶紅 */
+            --terracotta-dark: #6B2A1E;
+            --antique-gold: #B8860B;       /* 佛羅倫斯古銅金 */
+            --olive-green: #4A5D23;        /* 橄欖綠點綴 */
+            --border-gold: #D4C3A3;
+            --code-bg: #231C18;
+            --code-text: #F2E8D5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--parchment-bg);
+            color: var(--ink-primary);
+            line-height: 1.8;
+            background-image: radial-gradient(#DFD3C3 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+
+        /* 頂部文藝復興導覽列 */
+        .renaissance-nav {
+            background-color: var(--terracotta);
+            color: var(--parchment-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--antique-gold);
+            box-shadow: 0 4px 12px rgba(44, 34, 30, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel', 'Noto Serif TC', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .nav-brand i {
+            color: #E6C27A;
+        }
+
+        .back-btn {
+            background-color: var(--parchment-bg);
+            color: var(--terracotta);
+            text-decoration: none;
+            padding: 0.45rem 1.1rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 1px solid var(--antique-gold);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            background-color: #E6C27A;
+            color: var(--ink-primary);
+            transform: translateY(-1px);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* 手札卷首標題區 */
+        .manuscript-header {
+            text-align: center;
+            background-color: var(--canvas-card);
+            border: 2px solid var(--antique-gold);
+            outline: 4px double var(--border-gold);
+            outline-offset: -10px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(44, 34, 30, 0.08);
+        }
+
+        .latin-motto {
+            font-family: 'Cinzel', serif;
+            color: var(--antique-gold);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .manuscript-header h1 {
+            font-size: 2.1rem;
+            color: var(--terracotta);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .manuscript-header p {
+            color: var(--ink-secondary);
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.02rem;
+        }
+
+        /* 步驟章節卡片 */
+        .chapter-card {
+            background-color: var(--canvas-card);
+            border: 1px solid var(--border-gold);
+            border-left: 6px solid var(--terracotta);
+            border-radius: 4px;
+            padding: 2.25rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 18px rgba(44, 34, 30, 0.06);
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed var(--border-gold);
+        }
+
+        .roman-numeral {
+            font-family: 'Cinzel', serif;
+            background-color: var(--terracotta);
+            color: #FAF6F0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: 2px solid var(--antique-gold);
+            flex-shrink: 0;
+        }
+
+        .chapter-title h2 {
+            font-size: 1.45rem;
+            color: var(--ink-primary);
+        }
+
+        .chapter-title span {
+            font-size: 0.85rem;
+            color: var(--antique-gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* 步驟細節清單 */
+        .step-list {
+            list-style: none;
+        }
+
+        .step-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.6rem;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: "❖";
+            color: var(--antique-gold);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .step-list strong {
+            color: var(--terracotta);
+        }
+
+        /* 提示詞展示與一鍵複製區塊 */
+        .prompt-box {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            border: 1px solid var(--antique-gold);
+            border-radius: 6px;
+            margin-top: 1.25rem;
+            overflow: hidden;
+        }
+
+        .prompt-toolbar {
+            background-color: #322823;
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #4A3B33;
+            font-size: 0.85rem;
+            color: #E6C27A;
+        }
+
+        .copy-btn {
+            background-color: var(--antique-gold);
+            color: #1E1714;
+            border: none;
+            padding: 0.35rem 0.85rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #E6C27A;
+        }
+
+        .prompt-content {
+            padding: 1.25rem;
+            font-family: 'Noto Serif TC', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        /* GitHub 指令行內樣式 */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #EAE0D0;
+            color: var(--terracotta-dark);
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            border: 1px solid #D4C3A3;
+        }
+
+        /* 小提示框 */
+        .renaissance-note {
+            background-color: #EFE6D5;
+            border-left: 4px solid var(--olive-green);
+            padding: 1rem 1.25rem;
+            margin-top: 1.25rem;
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+        }
+
+        .renaissance-note i {
+            color: var(--olive-green);
+            margin-right: 0.4rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border-gold);
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .manuscript-header h1 {
+                font-size: 1.65rem;
+            }
+            .chapter-card {
+                padding: 1.5rem;
+            }
+            .nav-brand span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <nav class="renaissance-nav">
+        <div class="nav-brand">
+            <i class="fas fa-compass-drafting"></i>
+            <span>ARS WEB · 建站手札</span>
+        </div>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回個人主頁
+        </a>
+    </nav>
+
+    <div class="container">
+        <!-- 卷首標題 -->
+        <header class="manuscript-header">
+            <div class="latin-motto">Manuale di Creazione Web · Rinascimento</div>
+            <h1>個人品牌網頁建置與部署全紀錄</h1>
+            <p>
+                本手札完整記錄從個人資料盤點、AI 單一 HTML 程式碼生成，到 GitHub Pages 免費部署上線的標準作業流程（SOP），供日後快速複製與製作同類型專案參考。
+            </p>
+        </header>
+
+        <!-- 第一章：資料盤點與搜尋方式 -->
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">I</div>
+                <div class="chapter-title">
+                    <span>PHASE I · CONTENT ARCHITECTURE</span>
+                    <h2>網頁內容建立與資料盤點方式</h2>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li><strong>核心背景資料整理：</strong>先盤點個人基本識別資訊（中英文姓名、現居城市、核心定位標語），確立網站的第一印象。</li>
+                <li><strong>實務經歷結構化：</strong>列出代表性的工作與實習經歷（如：Maersk 物流中心現場出貨作業、全聯門市實務、NGO 專案經驗），每項以 2～3 個具體動詞開頭的條列點呈現職責與成果。</li>
+                <li><strong>求學與證照檢索：</strong>彙整最高學歷至過往求學軌跡（龍華科大工業管理系、中山工商商業經營科、東枝醫科大學），並清點勞動部技術士證照、語言檢定（TOCFL、PVQC、TOEIC Bridge）與競賽獎項。</li>
+                <li><strong>個人特色與視覺素材準備：</strong>補充攝影器材、吉他彈唱等生活興趣以增加親和力；準備一張解析度清晰的個人大頭照（建議命名為 <code>profile.jpg</code>）與作品截圖。</li>
+            </ul>
+            <div class="renaissance-note">
+                <i class="fas fa-feather-pointed"></i>
+                <strong>高效秘訣：</strong>若平時已有與 AI 對話累積的履歷草稿或自我介紹紀錄，可直接請 AI 協助從歷史脈絡中自動萃取並校對最新資訊，省去手動重打的時間。
+            </div>
+        </section>
+
+        <!-- 第二章：單一 HTML 生成提示詞 -->
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">II</div>
+                <div class="chapter-title">
+                    <span>PHASE II · PROMPT ENGINEERING</span>
+                    <h2>單一 HTML 網頁生成提示詞範本</h2>
+                </div>
+            </div>
+            <p>
+                為了方便在 GitHub Pages 上免伺服器直接運行，需明確要求 AI 將 <strong>HTML結構、CSS 樣式、JavaScript 互動功能</strong> 全部封裝在同一個 <code>index.html</code> 檔案中。以下為可直接套用的萬用提示詞：
+            </p>
+
+            <div class="prompt-box">
+                <div class="prompt-toolbar">
+                    <span><i class="fas fa-scroll"></i> 萬用建站提示詞（點擊右側複製）</span>
+                    <button class="copy-btn" onclick="copyPrompt()">
+                        <i class="fas fa-copy"></i> 複製提示詞
+                    </button>
+                </div>
+                <div class="prompt-content" id="promptText">請幫我製作一個現代化、響應式（RWD）的單頁個人自我介紹網頁，並產出完整的單一 HTML 程式碼（將 CSS 與 JavaScript 皆寫在同一個檔案內），方便我直接上傳到 GitHub Pages 使用。
+
+【網頁架構與內容需求】
+1. 頂部導覽列：包含個人品牌 Logo、各區塊錨點連結（關於我、工作經歷、求學背景、專業證照、興趣專長），以及深色/淺色模式切換按鈕。
+2. Hero 主視覺區：預留個人圓形大頭照圖片位置（&lt;img src="profile.jpg"&gt;）、中英文姓名、核心自我介紹標語，以及 3～4 個關鍵字標籤。
+3. 內容區塊：採用卡片式網格排版，依序呈現我的學經歷、證照與興趣（請結合我的個人背景資訊填入）。
+4. 頁尾區：附上 GitHub 與 Email 聯絡圖示連結。
+
+【視覺風格要求】
+介面需乾淨俐落、具備良好閱讀對比度，手機與電腦版皆能自動適應排版。</div>
+            </div>
+        </section>
+
+        <!-- 第三章：上傳至 GitHub Pages 詳細步驟 -->
+        <section class="chapter-card">
+            <div class="chapter-header">
+                <div class="roman-numeral">III</div>
+                <div class="chapter-title">
+                    <span>PHASE III · GITHUB PAGES DEPLOYMENT</span>
+                    <h2>上傳至 GitHub Pages 免費部署步驟</h2>
+                </div>
+            </div>
+            <ul class="step-list">
+                <li><strong>步驟 1 · 準備本機檔案：</strong>在電腦桌面建立一個新資料夾，將主網頁程式碼存為 <code>index.html</code>，本教學頁面存為 <code>guide.html</code>，並將個人照片放入同一資料夾（確認檔名與程式碼中的 <code>src="..."</code> 完全一致）。</li>
+                <li><strong>步驟 2 · 建立 GitHub 儲存庫（Repository）：</strong>登入 GitHub，點擊右上角 <strong>+</strong> 號選擇 <strong>New repository</strong>。若要作為個人主網站，Repository name 請務必填寫為 <code>你的GitHub帳號.github.io</code>，權限設為 <strong>Public（公開）</strong>，最後點擊 <strong>Create repository</strong>。</li>
+                <li><strong>步驟 3 · 上傳網頁與圖片檔案：</strong>進入剛建立的儲存庫頁面，點擊畫面中的 <strong>uploading an existing file</strong> 連結，將資料夾內的 <code>index.html</code>、<code>guide.html</code> 與個人照片一起拖曳進上傳區，確認後點擊下方的綠色按鈕 <strong>Commit changes</strong>。</li>
+                <li><strong>步驟 4 · 啟用 GitHub Pages 網站服務：</strong>點擊儲存庫上方的 <strong>Settings（設定）</strong>分頁，在左側選單找到 <strong>Pages</strong>。於 Build and deployment 區塊下，將 Branch 選單從 <code>None</code> 改為 <code>main</code>（資料夾維持 <code>/ (root)</code>），按下 <strong>Save</strong>。</li>
+                <li><strong>步驟 5 · 取得網址並驗證：</strong>等待約 1 至 2 分鐘後重新整理 Pages 設定頁面，上方即會顯示您的專屬網址（<code>https://你的帳號.github.io/</code>）。點擊測試所有連結與圖片是否正常顯示。</li>
+            </ul>
+            <div class="renaissance-note">
+                <i class="fas fa-lightbulb"></i>
+                <strong>日後更新維護方式：</strong>未來若要修改網頁文字，只需在 GitHub 儲存庫中點擊 <code>index.html</code>，按下右上角的「鉛筆圖示（Edit this file）」直接修改並按下 <strong>Commit changes</strong>，網站便會在 1 分鐘內自動同步更新。
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>ARS LONGA, VITA BREVIS · 藝術長存，人生短暫</p>
+        <p style="margin-top: 0.3rem; font-size: 0.82rem;">&copy; 2026 郭翺倍 (Hkaw Yu Aung Bay) · 網頁建置標準作業手札</p>
+    </footer>
+
+    <script>
+        function copyPrompt() {
+            const promptText = document.getElementById('promptText').innerText;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> 已複製到剪貼簿';
+                btn.style.backgroundColor = '#4A5D23';
+                btn.style.color = '#FAF6F0';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
